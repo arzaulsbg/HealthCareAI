@@ -6,9 +6,7 @@ An interactive heart-health assessment demo that combines a simple web interface
 
 ## 🚀 Live Demo
 
-**Live URL:** _Add the deployed application URL here after deployment._
-
-<!-- Example: https://your-project.example.com -->
+**Live URL:** [(https://healthcareai-1-6qf7.onrender.com/)]
 
 ## ✨ Features
 
