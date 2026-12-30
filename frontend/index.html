@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>HeartCare AI | Heart Health Assessment</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <header class="navbar">
+        <div class="logo">
+            <span class="heart-icon">♥</span>
+            HeartCare <span>AI</span>
+        </div>
+
+        <div class="nav-status">
+            <span class="status-dot"></span>
+            AI Assessment System
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+
+            <div class="hero-badge">
+                <span>✦</span> AI-POWERED HEALTH TECHNOLOGY
+            </div>
+
+            <h1>
+                Understand Your Heart.
+                <span>Protect Your Future.</span>
+            </h1>
+
+            <p>
+                Enter your health parameters and let our
+                machine learning model analyze your
+                heart disease risk.
+            </p>
+
+            <div class="ecg-container">
+                <div class="ecg-line"></div>
+            </div>
+
+        </section>
+
+        <section class="form-card">
+
+            <div class="form-header">
+                <div>
+                    <h2>Patient Information</h2>
+                    <p>Complete the following health assessment.</p>
+                </div>
+
+                <div class="secure-badge">
+                    <span>✦</span> AI Analysis
+                </div>
+            </div>
+
+            <form id="predictionForm">
+
+                <div class="section-heading">
+                    <span>01</span>
+                    Personal Information
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="age">Age</label>
+                        <input type="number" id="age"
+                               min="18" max="100" value="40" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="sex">Sex</label>
+                        <select id="sex">
+                            <option value="M">Male</option>
+                            <option value="F">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="chest_pain">Chest Pain Type</label>
+                        <select id="chest_pain">
+                            <option value="ATA">ATA</option>
+                            <option value="NAP">NAP</option>
+                            <option value="TA">TA</option>
+                            <option value="ASY">ASY</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="section-heading">
+                    <span>02</span>
+                    Clinical Measurements
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="resting_bp">
+                            Resting Blood Pressure (mm Hg)
+                        </label>
+                        <input type="number" id="resting_bp"
+                               min="80" max="200" value="120" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="cholesterol">
+                            Cholesterol (mg/dL)
+                        </label>
+                        <input type="number" id="cholesterol"
+                               min="100" max="600" value="200" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="fasting_bs">Fasting Blood Sugar</label>
+                        <select id="fasting_bs">
+                            <option value="0">Normal (≤ 120 mg/dL)</option>
+                            <option value="1">Above 120 mg/dL</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="resting_ecg">Resting ECG</label>
+                        <select id="resting_ecg">
+                            <option value="Normal">Normal</option>
+                            <option value="ST">ST</option>
+                            <option value="LVH">LVH</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="max_hr">Maximum Heart Rate</label>
+                        <input type="number" id="max_hr"
+                               min="60" max="220" value="150" required>
+                    </div>
+
+                </div>
+
+                <div class="section-heading">
+                    <span>03</span>
+                    Exercise & Cardiac Indicators
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="exercise_angina">
+                            Exercise-Induced Angina
+                        </label>
+                        <select id="exercise_angina">
+                            <option value="N">No</option>
+                            <option value="Y">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="oldpeak">Oldpeak (ST Depression)</label>
+                        <input type="number" id="oldpeak"
+                               min="0" max="6" step="0.1"
+                               value="1.0" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="st_slope">ST Slope</label>
+                        <select id="st_slope">
+                            <option value="Up">Up</option>
+                            <option value="Flat">Flat</option>
+                            <option value="Down">Down</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="disclaimer">
+                    <span>ⓘ</span>
+                    This tool provides an experimental ML prediction,
+                    not a medical diagnosis.
+                </div>
+
+                <button type="submit" id="predictBtn">
+                    <span>Analyze Heart Health</span>
+                    <span class="arrow">→</span>
+                </button>
+
+            </form>
+
+            <div id="result" class="result hidden"></div>
+
+        </section>
+
+        <footer>
+            <p>Designed & Developed by <strong>Arzaul</strong></p>
+            <p>HeartCare AI · Machine Learning Project</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
