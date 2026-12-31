@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050914">
+<title>HeartCare AI — Project Blueprint | Mohammad Arzaul Haque</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050914;--panel:#0b1729;--panel2:#0d2036;--cyan:#71d8e7;--cyan2:#3997aa;--paper:#eaf3f7;--muted:#91a9bc;--amber:#f2ad68;--line:rgba(113,216,231,.22);--green:#7ed6ad;--red:#f08d91}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;overflow-x:hidden;isolation:isolate;position:relative;background:radial-gradient(ellipse at 14% 8%,rgba(20,105,145,.2),transparent 38%),radial-gradient(ellipse at 88% 30%,rgba(91,48,150,.15),transparent 35%),#050914;color:var(--paper);font:16px/1.65 Inter,sans-serif}
+body:before,body:after{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none}
+body:before{background:radial-gradient(circle at 20% 25%,rgba(0,190,210,.18),transparent 23%),radial-gradient(circle at 80% 40%,rgba(125,75,220,.16),transparent 25%),radial-gradient(circle at 55% 85%,rgba(0,115,170,.15),transparent 26%);filter:blur(44px);animation:aurora 22s ease-in-out infinite alternate}
+body:after{inset:0;opacity:.15;background-image:linear-gradient(rgba(91,145,190,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(91,145,190,.2) 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(to bottom,black,transparent 88%);animation:grid 36s linear infinite}
+@keyframes aurora{0%{transform:translate(-3%,-2%) scale(1)}50%{transform:translate(3%,2%) scale(1.08) rotate(5deg)}100%{transform:translate(-1%,4%) scale(1.03) rotate(-4deg)}}
+@keyframes grid{to{background-position:52px 52px,52px 52px}}
+@keyframes pulse{50%{box-shadow:0 0 34px rgba(45,190,220,.12)}}
+a{color:var(--cyan)}code,.mono{font-family:"IBM Plex Mono",monospace}
+.display,h1,h2{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.035em}
+.hero{margin:24px;padding:clamp(26px,5vw,58px);border:1px solid var(--line);background:linear-gradient(135deg,rgba(12,28,49,.91),rgba(8,17,34,.78));box-shadow:0 22px 80px #0005;backdrop-filter:blur(14px);position:relative;overflow:hidden;animation:pulse 9s ease-in-out infinite}
+.hero:after{content:"♥";position:absolute;right:7%;top:18%;font-size:clamp(100px,19vw,230px);color:rgba(113,216,231,.045);line-height:1;pointer-events:none}
+.stamp{display:flex;gap:12px 26px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:25px;color:var(--muted);font:11px "IBM Plex Mono",monospace;letter-spacing:.06em}
+.stamp b{color:var(--cyan);font-weight:500}
+.kicker{font:12px "IBM Plex Mono",monospace;color:var(--amber);letter-spacing:.15em;text-transform:uppercase;margin-bottom:10px}
+h1{font-size:clamp(2.8rem,7vw,5.7rem);line-height:.98;max-width:850px}
+h1 em{font-style:normal;color:var(--cyan)}
+.subtitle{color:var(--muted);max-width:720px;margin-top:18px;font-size:1.02rem}
+.author{display:flex;align-items:center;gap:14px;margin-top:28px}
+.avatar{width:48px;height:48px;border:1px solid var(--cyan2);display:grid;place-items:center;color:var(--cyan);font:600 17px "IBM Plex Mono",monospace;background:#102a40;border-radius:14px}
+.author strong{display:block}.author small{color:var(--muted)}
+.pipeline{display:flex;align-items:center;gap:8px;overflow-x:auto;padding:28px 0 4px;margin-top:12px}
+.node{flex:1;min-width:112px;padding:13px 12px;border:1px solid var(--line);background:rgba(13,32,54,.85);text-align:center;border-radius:8px}
+.node b{display:block;color:var(--cyan);font:12px "IBM Plex Mono",monospace}
+.node small{color:var(--muted);font:10px "IBM Plex Mono",monospace}
+.arrow{color:var(--amber);font-size:20px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;max-width:1260px;margin:auto;padding:0 24px 70px}
+.sidebar{position:sticky;top:18px;align-self:start;padding-top:12px}
+.index{font:11px "IBM Plex Mono",monospace;color:var(--muted);letter-spacing:.12em;margin-bottom:10px}
+.nav a{display:flex;gap:11px;padding:10px 12px;margin:3px 0;text-decoration:none;color:var(--muted);border-left:2px solid rgba(113,216,231,.12);font:12px "IBM Plex Mono",monospace;white-space:nowrap;transition:.2s}
+.nav a span{color:var(--amber)}.nav a:hover,.nav a.active{color:var(--cyan);border-left-color:var(--amber);background:#71d8e70b}
+.progress{border:1px solid var(--line);padding:14px;margin-top:22px;background:#0a1728aa}
+.progress-head{display:flex;justify-content:space-between;color:var(--muted);font:10px "IBM Plex Mono",monospace;margin-bottom:9px}
+.track{height:5px;background:#1a3550}.fill{height:100%;width:0;background:var(--amber);transition:width .3s}
+.sheet{position:relative;margin:20px 0 28px;padding:clamp(22px,3.5vw,40px);border:1px solid var(--line);background:linear-gradient(145deg,rgba(12,27,48,.9),rgba(7,15,29,.87));box-shadow:0 16px 48px #0003;backdrop-filter:blur(12px);scroll-margin-top:20px;transition:.3s}
+.sheet:hover{transform:translateY(-3px);border-color:#71d8e766;box-shadow:0 22px 60px #0005,0 0 28px #1ea0be12}
+.corner{position:absolute;right:0;top:0;background:var(--cyan);color:#06101c;padding:5px 12px;font:10px "IBM Plex Mono",monospace}
+h2{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.1;margin-bottom:9px}
+.num{font:13px "IBM Plex Mono",monospace;color:var(--amber);margin-right:8px}
+.deck{color:var(--muted);max-width:760px;margin-bottom:24px}
+h3{font-size:1rem;color:var(--cyan);margin:24px 0 10px}
+p{margin:9px 0;color:#dce9ef}.muted{color:var(--muted)}
+.checklist{list-style:none;margin:10px 0}.checklist li{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed rgba(113,216,231,.13);font-size:.92rem}
+.checklist li:last-child{border:0}.checklist input{accent-color:var(--amber);margin-top:5px;flex:0 0 auto}.checklist li.done label{color:#7892a5;text-decoration:line-through}
+.callout{margin:18px 0;padding:14px 17px;border-left:3px solid var(--amber);background:#f2ad680d;color:#e6edf2;font-size:.9rem}
+.callout b{color:var(--amber)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.card{border:1px solid var(--line);background:#0b1b30b8;padding:16px;border-radius:8px}
+.card b{display:block;color:var(--cyan);margin-bottom:5px}.card p{font-size:.88rem;color:var(--muted);margin:0}
+.tag{display:inline-block;padding:4px 8px;border:1px solid var(--line);border-radius:4px;color:var(--cyan);font:10px "IBM Plex Mono",monospace;margin:3px 4px 3px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.88rem}
+th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--cyan);font:11px "IBM Plex Mono",monospace;text-transform:uppercase}
+td{color:#dce9ef}
+footer{text-align:center;color:var(--muted);padding:38px 20px;border-top:1px solid var(--line);font:11px "IBM Plex Mono",monospace}
+footer b{color:var(--cyan)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:0}.nav{display:flex;overflow-x:auto}.nav a{border-left:0;border-bottom:2px solid var(--line)}.progress{max-width:260px}.cards{grid-template-columns:1fr}}
+@media(max-width:520px){.hero{margin:12px}.layout{padding:0 12px 45px}.stamp{font-size:9px}.pipeline{padding-bottom:12px}.sheet{padding:22px 17px}.corner{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="stamp"><span>PROJECT <b>HC-AI-01</b></span><span>DOMAIN <b>HEALTHCARE / ML</b></span><span>AUTHOR <b>MOHAMMAD ARZAUL HAQUE</b></span><span>STATUS <b>DEPLOYED DEMO</b></span></div>
+  <div class="kicker">Machine Learning · FastAPI · Web Application</div>
+  <h1>HeartCare <em>AI</em><br>From Model to Live API</h1>
+  <p class="subtitle">A practical engineering blueprint for understanding, presenting, maintaining, and extending an interactive heart-health risk assessment demo — from clinical-data preprocessing to a deployed prediction interface.</p>
+  <div class="author"><div class="avatar">AH</div><div><strong>Mohammad Arzaul Haque</strong><small>B.E. Computer Science — Artificial Intelligence &amp; Data Science | Aspiring AI/ML Engineer &amp; Software Developer</small></div></div>
+  <div class="pipeline">
+    <div class="node"><b>DATA</b><small>Clinical features</small></div><div class="arrow">→</div>
+    <div class="node"><b>KNN MODEL</b><small>Train &amp; evaluate</small></div><div class="arrow">→</div>
+    <div class="node"><b>FASTAPI</b><small>Validate &amp; predict</small></div><div class="arrow">→</div>
+    <div class="node"><b>WEB UI</b><small>HTML / CSS / JS</small></div><div class="arrow">→</div>
+    <div class="node"><b>RENDER</b><small>Live demo</small></div>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+  <div class="index">PROJECT INDEX</div>
+  <nav class="nav">
+    <a href="#overview"><span>00</span> Project Overview</a>
+    <a href="#ml"><span>01</span> ML Pipeline</a>
+    <a href="#api"><span>02</span> FastAPI Backend</a>
+    <a href="#validation"><span>03</span> Input Validation</a>
+    <a href="#frontend"><span>04</span> Frontend</a>
+    <a href="#deployment"><span>05</span> Live Deployment</a>
+    <a href="#roadmap"><span>06</span> Future Roadmap</a>
+    <a href="#safety"><span>07</span> Safety &amp; Ethics</a>
+  </nav>
+  <div class="progress"><div class="progress-head"><span>CHECKLIST</span><span id="pct">0%</span></div><div class="track"><div class="fill" id="fill"></div></div></div>
+</aside>
+
+<main>
+<section class="sheet" id="overview">
+<div class="corner">PROJECT BRIEF</div>
+<h2><span class="num">00</span>Project Overview</h2>
+<p class="deck">HeartCare AI demonstrates how a trained machine-learning model can be exposed through an API and consumed by a simple web application.</p>
+<div class="cards">
+ <div class="card"><b>What it does</b><p>Accepts selected health measurements and returns the model's lower-risk or higher-risk class indicator.</p></div>
+ <div class="card"><b>Live demo</b><p><a href="https://healthcareai-1-6qf7.onrender.com/" target="_blank" rel="noopener">Open HeartCare AI on Render ↗</a></p></div>
+ <div class="card"><b>Backend</b><p>Python, FastAPI, Pydantic, scikit-learn, pandas and joblib.</p></div>
+ <div class="card"><b>Frontend</b><p>HTML, CSS and JavaScript with a responsive assessment form and result display.</p></div>
+</div>
+<h3>Repository structure</h3>
+<pre><code>HealthCareAI/
+├── backend/
+│   ├── main.py
+│   ├── requirements.txt
+│   ├── knn_heart_model.pkl
+│   ├── heart_scaler.pkl
+│   ├── heart_columns.pkl
+│   └── HeartdiseaseFinal.ipynb
+├── frontend/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+└── README.md</code></pre>
+<p><span class="tag">KNN classifier</span><span class="tag">FastAPI</span><span class="tag">Pydantic</span><span class="tag">Render</span><span class="tag">Vanilla JS</span></p>
+<div class="callout"><b>Current scope:</b> This is an educational demonstration based on the repository README. It is not a diagnostic product or a clinically validated decision-support system.</div>
+</section>
+
+<section class="sheet" id="ml">
+<div class="corner">SHEET 01 / 08</div>
+<h2><span class="num">01</span>Machine Learning Pipeline</h2>
+<p class="deck">The model layer converts structured input features into a prediction class. The repository includes a training/exploration notebook and saved model artifacts.</p>
+<h3>Model and artifact checklist</h3>
+<ul class="checklist">
+<li><input type="checkbox"><label>Review the dataset, feature definitions, units, target label and data provenance.</label></li>
+<li><input type="checkbox"><label>Inspect missing values, duplicates, invalid measurements and class distribution.</label></li>
+<li><input type="checkbox"><label>Explore feature distributions and relationships without assuming correlation means causation.</label></li>
+<li><input type="checkbox"><label>Prepare the training and test sets using a leakage-aware split strategy.</label></li>
+<li><input type="checkbox"><label>Fit preprocessing only on training data; apply the same fitted scaler at inference time.</label></li>
+<li><input type="checkbox"><label>Train and evaluate the KNN classifier with suitable classification metrics.</label></li>
+<li><input type="checkbox"><label>Review confusion matrix, precision, recall, F1-score and ROC-AUC where appropriate.</label></li>
+<li><input type="checkbox"><label>Save the trained model, scaler and expected feature-column order.</label></li>
+<li><input type="checkbox"><label>Test a prediction using the exact same feature order and preprocessing used during training.</label></li>
+</ul>
+<div class="callout"><b>Important:</b> KNN is distance-based. Feature scaling and consistent preprocessing are essential. Do not change the model's feature order or scaler independently of the training pipeline.</div>
+<h3>Saved artifacts in the repository</h3>
+<table><tr><th>Artifact</th><th>Purpose</th></tr>
+<tr><td><code>knn_heart_model.pkl</code></td><td>Trained KNN estimator.</td></tr>
+<tr><td><code>heart_scaler.pkl</code></td><td>Fitted feature scaler used by the model.</td></tr>
+<tr><td><code>heart_columns.pkl</code></td><td>Expected input feature-column order.</td></tr>
+</table>
+</section>
+
+<section class="sheet" id="api">
+<div class="corner">SHEET 02 / 08</div>
+<h2><span class="num">02</span>FastAPI Backend</h2>
+<p class="deck">The backend loads the saved artifacts and exposes a prediction endpoint for the frontend.</p>
+<ul class="checklist">
+<li><input type="checkbox"><label>Load model, scaler and feature-column artifacts reliably when the application starts.</label></li>
+<li><input type="checkbox"><label>Expose <code>POST /predict</code> to receive assessment data and return the prediction result.</label></li>
+<li><input type="checkbox"><label>Keep inference preprocessing consistent with the notebook's training workflow.</label></li>
+<li><input type="checkbox"><label>Return predictable JSON responses and meaningful HTTP error codes.</label></li>
+<li><input type="checkbox"><label>Add or verify a lightweight <code>/health</code> endpoint for deployment checks.</label></li>
+<li><input type="checkbox"><label>Log operational errors without unnecessarily storing sensitive health information.</label></li>
+<li><input type="checkbox"><label>Document the API through FastAPI's interactive Swagger UI.</label></li>
+</ul>
+<h3>API endpoints</h3>
+<table><tr><th>Method</th><th>Endpoint</th><th>Purpose</th></tr>
+<tr><td>POST</td><td><code>/predict</code></td><td>Validate submitted features and return a model output.</td></tr>
+<tr><td>GET</td><td><code>/docs</code></td><td>Interactive API documentation.</td></tr>
+<tr><td>GET</td><td><code>/health</code></td><td>Suggested health/readiness check; verify implementation.</td></tr>
+</table>
+<div class="callout"><b>Engineering note:</b> Keep artifact paths independent of the terminal's current working directory by resolving them relative to the backend application file.</div>
+</section>
+
+<section class="sheet" id="validation">
+<div class="corner">SHEET 03 / 08</div>
+<h2><span class="num">03</span>Input Validation &amp; Feature Contract</h2>
+<p class="deck">Pydantic validates the request shape and accepted values before data reaches the prediction pipeline.</p>
+<table><tr><th>Field</th><th>Type</th><th>Accepted values / range</th></tr>
+<tr><td>age</td><td>integer</td><td>18–100</td></tr>
+<tr><td>sex</td><td>string</td><td>M or F</td></tr>
+<tr><td>chest_pain</td><td>string</td><td>ATA, NAP, TA, ASY</td></tr>
+<tr><td>resting_bp</td><td>integer</td><td>80–200</td></tr>
+<tr><td>cholesterol</td><td>integer</td><td>100–600</td></tr>
+<tr><td>fasting_bs</td><td>integer</td><td>0 or 1</td></tr>
+<tr><td>resting_ecg</td><td>string</td><td>Normal, ST, LVH</td></tr>
+<tr><td>max_hr</td><td>integer</td><td>60–220</td></tr>
+<tr><td>exercise_angina</td><td>string</td><td>N or Y</td></tr>
+<tr><td>oldpeak</td><td>number</td><td>0–6</td></tr>
+<tr><td>st_slope</td><td>string</td><td>Up, Flat, Down</td></tr>
+</table>
+<ul class="checklist">
+<li><input type="checkbox"><label>Ensure API validation rules match the frontend options and model training categories.</label></li>
+<li><input type="checkbox"><label>Reject missing, malformed, out-of-range and unexpected categorical values.</label></li>
+<li><input type="checkbox"><label>Return clear validation errors without exposing internal stack traces.</label></li>
+<li><input type="checkbox"><label>Test valid requests and invalid boundary values through <code>/docs</code>.</label></li>
+</ul>
+<div class="callout"><b>Data contract:</b> These fields and ranges are taken from the supplied project README. Confirm their units, provenance and clinical interpretation against the dataset documentation before making any real-world claims.</div>
+</section>
+
+<section class="sheet" id="frontend">
+<div class="corner">SHEET 04 / 08</div>
+<h2><span class="num">04</span>Frontend Experience</h2>
+<p class="deck">The web interface collects measurements, calls the API and displays the returned model class.</p>
+<ul class="checklist">
+<li><input type="checkbox"><label>Build a clear assessment form with labels, units and sensible input controls.</label></li>
+<li><input type="checkbox"><label>Use dropdowns for categorical fields to reduce invalid submissions.</label></li>
+<li><input type="checkbox"><label>Submit data to the backend using JavaScript <code>fetch()</code>.</label></li>
+<li><input type="checkbox"><label>Show loading, success and error states with accessible status messages.</label></li>
+<li><input type="checkbox"><label>Present the result as a model-generated class, not a diagnosis or personal medical conclusion.</label></li>
+<li><input type="checkbox"><label>Make the interface responsive and keyboard accessible.</label></li>
+<li><input type="checkbox"><label>Explain what the demo can and cannot do before users submit information.</label></li>
+</ul>
+<div class="callout"><b>UX principle:</b> Avoid alarming language, false reassurance, or color-only risk communication. Clearly explain that the output is an unvalidated model demonstration.</div>
+</section>
+
+<section class="sheet" id="deployment">
+<div class="corner">SHEET 05 / 08</div>
+<h2><span class="num">05</span>Deployment — Render</h2>
+<p class="deck">The repository README identifies a live Render demo. Use this checklist to maintain and verify the deployment.</p>
+<p><b>Live application:</b> <a href="https://healthcareai-1-6qf7.onrender.com/" target="_blank" rel="noopener">healthcareai-1-6qf7.onrender.com ↗</a></p>
+<ul class="checklist">
+<li><input type="checkbox"><label>Keep backend dependencies listed in <code>requirements.txt</code>.</label></li>
+<li><input type="checkbox"><label>Ensure all three model artifacts are present at the paths expected by <code>main.py</code>.</label></li>
+<li><input type="checkbox"><label>Configure the production frontend API URL to point to the deployed <code>/predict</code> endpoint.</label></li>
+<li><input type="checkbox"><label>Restrict CORS to trusted frontend origins rather than permissive wildcard access.</label></li>
+<li><input type="checkbox"><label>Use the hosting platform's assigned port and production server configuration.</label></li>
+<li><input type="checkbox"><label>Check deployment logs, API availability and browser network requests after each release.</label></li>
+<li><input type="checkbox"><label>Test the live form and API documentation after deployment.</label></li>
+</ul>
+<div class="callout"><b>Deployment caution:</b> Free hosting plans may sleep when idle. A delayed first request can be a hosting cold start rather than a model failure.</div>
+</section>
+
+<section class="sheet" id="roadmap">
+<div class="corner">SHEET 06 / 08</div>
+<h2><span class="num">06</span>Future Enhancements &amp; AI Roadmap</h2>
+<p class="deck">Potential extensions to evolve the current educational demo into a stronger AI engineering portfolio project. These are ideas for future work, not features claimed to exist today.</p>
+<div class="cards">
+ <div class="card"><b>01 · AI Health Information Assistant</b><p>A carefully scoped chat assistant that explains general heart-health concepts, the form fields and model limitations. Use retrieval from reviewed public-health sources, citations and strict safety boundaries.</p><span class="tag">LLM</span><span class="tag">RAG</span><span class="tag">FastAPI</span></div>
+ <div class="card"><b>02 · Explainable ML Dashboard</b><p>Show global feature importance and carefully validated local explanations so developers can inspect model behaviour. Clearly distinguish explanation from causation.</p><span class="tag">SHAP</span><span class="tag">Model Insights</span></div>
+ <div class="card"><b>03 · Model Evaluation Centre</b><p>Compare candidate models, confusion matrices, precision, recall, calibration and subgroup performance using a documented evaluation protocol.</p><span class="tag">scikit-learn</span><span class="tag">Metrics</span></div>
+ <div class="card"><b>04 · Dataset Analysis Workspace</b><p>Allow authorized developers to upload a de-identified CSV and explore missing values, distributions, correlations and data-quality warnings.</p><span class="tag">Pandas</span><span class="tag">Plotly</span></div>
+ <div class="card"><b>05 · Safe Recommendation Layer</b><p>Offer general, evidence-linked educational resources and encourage users to consult qualified clinicians. Do not generate personalized treatment, medication or diagnosis recommendations.</p><span class="tag">Evidence Links</span><span class="tag">Guardrails</span></div>
+ <div class="card"><b>06 · Monitoring &amp; Drift</b><p>Track service latency, errors, input schema failures and data drift using privacy-preserving aggregate telemetry. Establish a review process before any model update.</p><span class="tag">Monitoring</span><span class="tag">Drift</span></div>
+ <div class="card"><b>07 · Secure User Workspace</b><p>Add authentication, consent controls, secure session handling and optional saved reports only after a privacy and security review.</p><span class="tag">Auth</span><span class="tag">Privacy</span></div>
+ <div class="card"><b>08 · Production Engineering</b><p>Containerize the services, automate tests and deployments, add structured logging, version model artifacts and document rollback procedures.</p><span class="tag">Docker</span><span class="tag">CI/CD</span><span class="tag">MLflow</span></div>
+</div>
+<h3>Suggested implementation order</h3>
+<table><tr><th>Priority</th><th>Enhancement</th><th>Why it matters</th></tr>
+<tr><td>1</td><td>Testing + API reliability</td><td>Strengthens the current application before adding complexity.</td></tr>
+<tr><td>2</td><td>Explainability + evaluation dashboard</td><td>Makes model behaviour and limitations easier to inspect.</td></tr>
+<tr><td>3</td><td>AI information assistant (RAG)</td><td>Demonstrates LLM integration with grounded, cited information.</td></tr>
+<tr><td>4</td><td>Privacy, security + monitoring</td><td>Builds responsible engineering foundations.</td></tr>
+<tr><td>5</td><td>Containerization + CI/CD</td><td>Improves reproducibility and deployment maturity.</td></tr>
+</table>
+<div class="callout"><b>Recommended flagship addition:</b> Build a Heart Health Information Assistant using FastAPI + an LLM + RAG over reputable public-health material. It should answer general educational questions with citations, decline diagnosis or treatment requests, and never present the KNN output as clinical advice.</div>
+</section>
+
+<section class="sheet" id="safety">
+<div class="corner">SHEET 07 / 08</div>
+<h2><span class="num">07</span>Safety, Privacy &amp; Responsible AI</h2>
+<p class="deck">Healthcare-related software requires especially careful language, privacy practices and validation. A technically working prediction endpoint is not evidence of clinical safety.</p>
+<ul class="checklist">
+<li><input type="checkbox"><label>Display the educational-purpose disclaimer clearly on the landing page and result screen.</label></li>
+<li><input type="checkbox"><label>Do not describe model classes as confirmed disease status, diagnosis or clinical risk.</label></li>
+<li><input type="checkbox"><label>Do not recommend medication, treatment, or changes to care based on the prediction.</label></li>
+<li><input type="checkbox"><label>Do not collect or retain identifiable health data unless there is a justified, reviewed and secured need.</label></li>
+<li><input type="checkbox"><label>Use HTTPS, restrict CORS, validate inputs and protect secrets and logs.</label></li>
+<li><input type="checkbox"><label>Document dataset limitations, training population, bias risks and evaluation methodology.</label></li>
+<li><input type="checkbox"><label>Require qualified clinical, legal, privacy and regulatory review before any real-world healthcare use.</label></li>
+</ul>
+<div class="callout"><b>Required user-facing disclaimer:</b> This project is for educational and demonstration purposes only. It is not a medical device, does not provide a diagnosis, and must not be used to make healthcare decisions. Always consult a qualified healthcare professional.</div>
+</section>
+
+<section class="sheet" id="resources">
+<div class="corner">REFERENCE LINKS</div>
+<h2><span class="num">↗</span>Project Resources</h2>
+<div class="cards">
+ <div class="card"><b>GitHub Repository</b><p><a href="https://github.com/arzaulsbg/HealthCareAI" target="_blank" rel="noopener">github.com/arzaulsbg/HealthCareAI ↗</a></p></div>
+ <div class="card"><b>Live Demo</b><p><a href="https://healthcareai-1-6qf7.onrender.com/" target="_blank" rel="noopener">Open deployed application ↗</a></p></div>
+</div>
+<p class="muted">Blueprint prepared for project documentation, learning, portfolio presentation and future planning.</p>
+</section>
+<footer>HEARTCARE AI · ML → API → WEB · BUILT BY <b>MOHAMMAD ARZAUL HAQUE</b><br><br>Educational engineering project — not for clinical decision-making.</footer>
+</main>
+</div>
+<script>
+(() => {
+ const boxes=[...document.querySelectorAll('.checklist input[type="checkbox"]')];
+ const pct=document.getElementById('pct'),fill=document.getElementById('fill');
+ function update(){
+   const done=boxes.filter(x=>x.checked).length;
+   const value=boxes.length?Math.round(done/boxes.length*100):0;
+   pct.textContent=value+'%';fill.style.width=value+'%';
+   boxes.forEach(x=>x.closest('li').classList.toggle('done',x.checked));
+ }
+ boxes.forEach(x=>x.addEventListener('change',update));update();
+ const links=[...document.querySelectorAll('.nav a')];
+ const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+     if(entry.isIntersecting) links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));
+   });
+ },{rootMargin:'-35% 0px -55% 0px'});
+ sections.forEach(s=>observer.observe(s));
+})();
+</script>
+</body>
+</html>
